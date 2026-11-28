@@ -9,6 +9,9 @@ The `wheelmachine` MCP tools reach the account the person signed in to in their 
 set up with. `whoami` names the account, the scopes and projects the sign-in or the key holds there, and whether the account
 can spend.
 
+To change a machine that is a person's dev machine, make a sandbox of it rather than a change in it: see the
+wheelmachine-work-in-a-sandbox skill.
+
 1. When one may already be there, look first: `list_machines`, by `labels`, `state` or `project`.
 2. `create_machine` with a `name` and `labels` you will find it by again, such as `{"task": "fix-login-test"}`. Every
    argument may be left out. It answers once the machine runs, usually in about a second.

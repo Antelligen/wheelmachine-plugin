@@ -8,7 +8,8 @@ description: Fork a Wheelmachine machine, or back up its files and make a new ma
 ## Fork
 
 `fork_machine` makes a new machine of its own from one as it is now. It has the original's size and, where it can, carries
-on from where the original is. Try the risky change on the fork. Its name is the original's with `-fork` after it, and its
+on from where the original is. Try the risky change on the fork. When the change is to a person's dev machine and is to go back into it, make a sandbox
+instead: it copies the changes in for you (the wheelmachine-work-in-a-sandbox skill). Its name is the original's with `-fork` after it, and its
 labels the original's, unless you give others.
 
 In an organisation, a member's fork waits for an OK: the answer is a request (`rq_...`), not a machine, and its `note` says

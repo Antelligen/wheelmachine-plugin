@@ -15,4 +15,6 @@ Running time is charged by the second while a machine runs.
 A machine also pauses by itself once it is idle, unless it was made with `sleep_when_idle` false, and wakes for the next
 command.
 
-`list_machines` with `state` `running` shows what is running now.
+`list_machines` with `state` `running` shows what is running now. A sandbox is a machine that runs too: end work with
+`list_sandboxes`, and apply or delete each one you made (the wheelmachine-work-in-a-sandbox skill). Stop the jobs still
+running with `stop_job` (the wheelmachine-long-jobs skill).

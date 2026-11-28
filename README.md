@@ -61,7 +61,10 @@ https://docs.wheelmachine.ai/mcp.html#give-it-a-key.
 | Skill | For |
 |---|---|
 | `make-machines` | Make a machine, and choose its size, team, region or GPU |
-| `run-commands` | Run commands, and read and write files |
+| `run-commands` | Run commands, and read and write text files |
+| `work-in-a-sandbox` | Change a person's dev machine in a copy, and move the changes in when they are right |
+| `long-jobs` | Run work that takes more than 10 minutes, and follow its log |
+| `move-files` | Move binary or large files and folders in and out with links |
 | `fork-and-back-up` | Try a change on a copy, or keep a machine's files |
 | `open-apps` | Give a person a desktop or a code editor in their browser |
 | `desktop` | See a machine's desktop as a picture, and work it |

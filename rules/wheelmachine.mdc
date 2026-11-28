@@ -9,6 +9,9 @@ alwaysApply: false
 - Never ask for a Git token or put one in a machine. Try plain https git; if it is refused, point the person to the dashboard's Code page.
 - Work on a branch: `main`, `master` and `release/**` are protected. `open_pull_request` opens the pull request or merge request, and a person merges it.
 - A machine's commands can read the secrets it was given. No tool takes a secret's value.
+- A person's dev machine is changed in a sandbox: `create_sandbox`, work there, `sandbox_changes`, then `apply_sandbox` or `delete_sandbox`. Give it no secrets unless the work needs them, `save_sandbox` before a risky try, and `list_sandboxes` at the end so none is left behind. If `apply_sandbox` is forbidden, ask the person.
+- Work that may run past 10 minutes is `start_job`, followed with `get_job` and ended with `stop_job`.
+- Binary or large files and folders move with `upload_link` and `download_link`; text with `write_file` and `read_file`.
 - Running time is charged by the second: pause, stop or delete what is not in use, and delete only when nothing of it is needed.
 - A web app's `link` lets one browser in once: give it to the person, and do not keep it.
 - A picture from `take_screenshot` or `use_screen` goes on to your model's provider: do not leave a password or a private page showing.

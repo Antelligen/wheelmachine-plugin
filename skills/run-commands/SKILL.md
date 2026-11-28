@@ -5,6 +5,9 @@ description: Run commands in a Wheelmachine machine, and read and write its file
 
 # Run work in a machine
 
+In a machine that is a person's dev machine, where their own work is, do not change it directly: make a sandbox of it and run
+the work there, giving its id as `machine` (the wheelmachine-work-in-a-sandbox skill). A machine made for the task is yours to use as it is.
+
 `run_command` runs a program and its arguments (`command`, such as `["npm", "test"]`) or a line of shell (`shell`, such as
 `"cd app && npm test 2>&1 | tail -50"`) - one of the two. It answers `exit_code`, `stdout` and `stderr`. A non-zero
 `exit_code` is the command's own answer, not a failed tool. A paused machine is woken for it.
@@ -15,9 +18,8 @@ description: Run commands in a Wheelmachine machine, and read and write its file
 
 ## Work longer than ten minutes
 
-A command may run 10 minutes. Start longer work in the background - `nohup make build > build.log 2>&1 &`, as commands
-start inside `work/` - and read its log, `work/build.log`, with `read_file` as it goes. Work left running in the
-background keeps the machine from pausing by itself.
+A command may run 10 minutes. Start longer work with `start_job` and follow it with `get_job` (the wheelmachine-long-jobs
+skill). Work left running keeps the machine from pausing by itself.
 
 ## Long output
 
@@ -34,5 +36,5 @@ File paths begin `home/` (the machine's home) or `work/` (where commands start).
 - `read_file` reads one back, text as it is and other bytes as base64. At most `max_bytes` come back, and `truncated`
   says when the file holds more.
 
-A message to the tools is at most 8 MiB, so a file `write_file` writes is a little less. A person copies larger ones with
-`wm cp`.
+A message to the tools is at most 8 MiB, so a file `write_file` writes is a little less. For binary or large files, and folders, use `upload_link` and
+`download_link` (the wheelmachine-move-files skill).

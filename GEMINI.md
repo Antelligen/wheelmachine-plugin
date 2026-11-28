@@ -9,7 +9,16 @@ computer, run something long, try a change on a copy, or give a person a desktop
 - `create_machine` with a `name` and `labels` to find it by again; it answers once the machine runs.
 - `run_command` runs `command` (a program and its arguments) or `shell` (a line of shell), for up to 10 minutes; start
   longer work in the background and read its log with `read_file`. A non-zero `exit_code` is the command's own answer.
-- `write_file` and `read_file` put files in and read them back.
+- `write_file` and `read_file` put text files in and read them back. For binary or large files and folders, `upload_link` and
+  `download_link` give a one-use link and the command to run where the file is.
+- `start_job` runs work that may take more than 10 minutes, with no time limit; `get_job` reads its state and its log from
+  `offset` (then `next_offset`), and `stop_job` ends it.
+- In a person's dev machine, change nothing directly: `create_sandbox` makes a live copy of it with none of its secrets (unless
+  `secrets` is true), and you work there with the sandbox's id as `machine`. `sandbox_changes` shows what changed,
+  `save_sandbox` and `rewind_sandbox` go back after a bad try, and `apply_sandbox` copies the changes into the machine and
+  deletes the sandbox (unless `keep`). A conflict stops it with nothing written: settle each file in `choose` and apply
+  again. A key may reach sandboxes alone: `apply_sandbox` then answers `forbidden`, so ask the person. `delete_sandbox` throws
+  one away; end with `list_sandboxes` and leave none behind.
 - `fork_machine` makes a new machine from one as it is now, or, with `backup`, from one of its backups
   (`backup_machine`, `list_backups`). In an organisation a member's fork may wait for an OK: its answer's `note` says so.
 - `list_apps`, `turn_app_on`, `open_app`, `show_app` and `turn_app_off` work its apps. A web app's `link` lets one

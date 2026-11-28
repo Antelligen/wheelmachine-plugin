@@ -1,6 +1,6 @@
 ---
 name: wheelmachine-repositories
-description: Clone, fetch and push GitHub and GitLab repositories in a Wheelmachine machine, with no token in the machine. Use it when work in a machine needs a repository, when git refuses a clone or a push there, before asking anyone for a Git token, or to get changes to a protected branch.
+description: Clone, fetch and push GitHub and GitLab repositories, and clone and fetch Bitbucket ones, in a Wheelmachine machine, with no token in the machine. Use it when work in a machine needs a repository, when git refuses a clone or a push there, before asking anyone for a Git token, or to get changes to a protected branch.
 ---
 
 # Work with a repository in a machine
@@ -20,7 +20,8 @@ needs an SSH key of the person's own, so use the https one. A machine has no nam
 
 What a machine reaches is set on the dashboard's **Code** page, by a person. Tell them what is missing:
 
-- **Connect GitHub** or **Connect GitLab**: an organisation's owners and admins, or the person in their own account.
+- **Connect GitHub**, **Connect GitLab** or **Connect Bitbucket**: an organisation's owners and admins, or the person in their
+  own account.
 - Give the team the repository, to **Read** or to **Read and push**: a team's full managers, the owners and admins, or the
   person in their own account.
 - **Your accounts**: each person links their own GitHub and GitLab once. A machine can clone and fetch without a link; a
@@ -70,5 +71,12 @@ Run this once in the machine, with the company's host for `gitlab.example.com`:
     git config --global url."http://169.254.169.251:7703/gitlab.example.com/".insteadOf https://gitlab.example.com/
 
 On a GitLab connected by a group's token, nobody's account is linked: pushes there go with the group's token.
+
+## Bitbucket
+
+A team is given a repository on Bitbucket to read alone: Wheelmachine pushes nothing to Bitbucket. Run this once in the
+machine:
+
+    git config --global url."http://169.254.169.251:7703/bitbucket.org/".insteadOf https://bitbucket.org/
 
 More: https://docs.wheelmachine.ai/code.html

@@ -3,6 +3,16 @@
 Wheelmachine's plugin and Gemini CLI extension: its MCP server, set up in one step, and skills for its tools. Each
 release is tagged `plugin-v<version>`.
 
+## 0.6.0
+
+- Agents work in sandboxes. A new skill, `work-in-a-sandbox`, teaches `create_sandbox`, `sandbox_changes`, `save_sandbox`,
+  `rewind_sandbox`, `apply_sandbox`, `delete_sandbox`, `list_sandbox_saves` and `list_sandboxes`: change a person's dev
+  machine in a copy, move the changes in when they are right, what a conflict looks like and what to do with it, and what
+  an agent sees when its key may not apply them.
+- A new skill, `long-jobs`, teaches `start_job`, `get_job` and `stop_job` for work that may run past 10 minutes.
+- A new skill, `move-files`, teaches `upload_link` and `download_link` for binary or large files and whole folders.
+- The skills for running commands, copies and clean-up now say to work in a sandbox where the machine is a person's dev machine.
+
 ## 0.5.0
 
 - You sign in through your browser, and the plugin asks for no key. Each agent opens Wheelmachine in your browser, you choose
