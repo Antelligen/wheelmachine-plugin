@@ -3,6 +3,27 @@
 Wheelmachine's plugin and Gemini CLI extension: its MCP server, set up in one step, and skills for its tools. Each
 release is tagged `plugin-v<version>`.
 
+## 0.7.0
+
+- The `repositories` skill says what an agent sees of the account's code and how a team gets a repository: `list_code` and
+  `list_team_repositories`; `ask_for_repository`, a member's ask in an organisation, which a person above them decides; and
+  `make_repository`, which makes a new private repository on GitHub or GitLab and gives it to a team at once, for an
+  organisation's owners and admins or a person in their own account. In a person's own account, a connection gives their
+  teams every repository it reaches.
+- The skills no longer speak of hardware beyond a machine's size: no machine is made with any.
+- `create_machine` takes `root`: its commands and terminals run as root unless one asks for its user, and `run_command`'s
+  `root` left out runs as the machine runs them. `create_sandbox` takes `root` and `disk_gb`, a bigger disk than its machine's,
+  up to 100 GB. The skills say so, and that a machine's system is on its own disk, kept through pause and stop.
+- `apply_sandbox` lands at once, all of it or none, and the commits arrive as commits. Where files clash nothing lands, and the new
+  `update_sandbox` brings the machine's files into the sandbox, marked where they clash, to fix and apply again. The person can
+  undo an apply for 24 hours.
+- The `work-in-a-sandbox` skill and GEMINI.md say how `create_sandbox` copies a machine: its running programs too where that is
+  quick, or as `copy` (`auto`, `files` or `live`) says, with the answer saying which it was and how. One still being made when
+  `wait_s` ends answers `starting`, goes on being made, and runs once it is ready; a refusal says why.
+- The `open-apps` skill and GEMINI.md say that the AI apps and Ollama are added to a machine when they are wanted:
+  `turn_app_on` adds one first, `turn_app_off` takes it out with its settings kept, and in a person's machine an agent adds
+  and removes them only with its person's leave, which the person can undo for 24 hours.
+
 ## 0.6.0
 
 - Agents work in sandboxes. A new skill, `work-in-a-sandbox`, teaches `create_sandbox`, `sandbox_changes`, `save_sandbox`,

@@ -14,7 +14,8 @@ the work there, giving its id as `machine` (the wheelmachine-work-in-a-sandbox s
 
 - `cwd` is where it starts, an absolute path; left out, the work folder.
 - `env` gives it environment variables.
-- `root` true runs it as root, inside the machine only.
+- `root` true runs it as root and false as the machine's user, inside the machine only. Left out, it runs as the machine
+  runs its commands: as root on a machine made with `root`, else as its user, who has `sudo` with no password.
 
 ## Work longer than ten minutes
 

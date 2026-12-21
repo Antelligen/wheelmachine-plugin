@@ -60,7 +60,7 @@ https://docs.wheelmachine.ai/mcp.html#give-it-a-key.
 
 | Skill | For |
 |---|---|
-| `make-machines` | Make a machine, and choose its size, team, region or GPU |
+| `make-machines` | Make a machine, and choose its size, team or region |
 | `run-commands` | Run commands, and read and write text files |
 | `work-in-a-sandbox` | Change a person's dev machine in a copy, and move the changes in when they are right |
 | `long-jobs` | Run work that takes more than 10 minutes, and follow its log |

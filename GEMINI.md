@@ -13,16 +13,19 @@ computer, run something long, try a change on a copy, or give a person a desktop
   `download_link` give a one-use link and the command to run where the file is.
 - `start_job` runs work that may take more than 10 minutes, with no time limit; `get_job` reads its state and its log from
   `offset` (then `next_offset`), and `stop_job` ends it.
-- In a person's dev machine, change nothing directly: `create_sandbox` makes a live copy of it with none of its secrets (unless
-  `secrets` is true), and you work there with the sandbox's id as `machine`. `sandbox_changes` shows what changed,
-  `save_sandbox` and `rewind_sandbox` go back after a bad try, and `apply_sandbox` copies the changes into the machine and
-  deletes the sandbox (unless `keep`). A conflict stops it with nothing written: settle each file in `choose` and apply
-  again. A key may reach sandboxes alone: `apply_sandbox` then answers `forbidden`, so ask the person. `delete_sandbox` throws
-  one away; end with `list_sandboxes` and leave none behind.
+- In a person's dev machine, change nothing directly: `create_sandbox` makes a copy of it with none of its secrets (unless
+  `secrets` is true) - its running programs too where that is quick, or as `copy` (`auto`, `files` or `live`) says - and you
+  work there with the sandbox's id as `machine`. One still being made as `wait_s` ends answers `starting`, and runs once
+  ready. `sandbox_changes` shows what changed, `save_sandbox` and `rewind_sandbox` go back after a bad try, and
+  `apply_sandbox` copies the changes into the machine at once and deletes the sandbox (unless `keep`); the person can undo
+  it for 24 hours. A clash stops it with nothing written: `update_sandbox`, fix the marked files, and apply again. A key
+  may reach sandboxes alone: `apply_sandbox` then answers `forbidden`, so ask the person. `delete_sandbox` throws one away; end with `list_sandboxes` and leave none behind.
 - `fork_machine` makes a new machine from one as it is now, or, with `backup`, from one of its backups
   (`backup_machine`, `list_backups`). In an organisation a member's fork may wait for an OK: its answer's `note` says so.
 - `list_apps`, `turn_app_on`, `open_app`, `show_app` and `turn_app_off` work its apps. A web app's `link` lets one
-  browser in once, within five minutes: give it to the person, and do not keep it.
+  browser in once, within five minutes: give it to the person, and do not keep it. The AI apps and Ollama are added to a
+  machine as they are turned on, and taken out as they are turned off. In a person's machine you add and remove them only
+  with its person's leave, which they can undo for 24 hours.
 - `take_screenshot` sees its Linux desktop as a picture, 1440 x 900 at the default `scale` of 0.5, and `use_screen` works it:
   `click`, `drag`, `scroll`, `keys`, `type` and `wait`, with `x` and `y` in pixels of a picture at the same `scale`. A
   desktop's first start can take up to a minute: `create_machine` with `desktop: true` has it ready. A picture shows whatever is

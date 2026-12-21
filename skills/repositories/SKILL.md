@@ -1,6 +1,6 @@
 ---
 name: wheelmachine-repositories
-description: Clone, fetch and push GitHub and GitLab repositories, and clone and fetch Bitbucket ones, in a Wheelmachine machine, with no token in the machine. Use it when work in a machine needs a repository, when git refuses a clone or a push there, before asking anyone for a Git token, or to get changes to a protected branch.
+description: Clone, fetch and push GitHub and GitLab repositories, and clone and fetch Bitbucket ones, in a Wheelmachine machine, with no token in the machine. Use it when work in a machine needs a repository, when git refuses a clone or a push there, before asking anyone for a Git token, to get changes to a protected branch, or to make a new repository for a team.
 ---
 
 # Work with a repository in a machine
@@ -29,6 +29,13 @@ What a machine reaches is set on the dashboard's **Code** page, by a person. Tel
 
 A machine reaches its team's repositories while the person who holds it is in the team, so make it in that team (`project`
 on `create_machine`).
+
+## The account's code, and a new repository
+
+`list_code` shows the code connected and your teams' repositories, `list_team_repositories` one team's. In a person's
+own account, a connection gives their teams every repository it reaches; in an organisation, a member asks for one with
+`ask_for_repository`, and a person above them decides. `make_repository` makes a new private one on GitHub or GitLab and
+gives it to a team at once, for an organisation's owners and admins or a person in their own account, and their agents.
 
 ## Work on a branch
 
