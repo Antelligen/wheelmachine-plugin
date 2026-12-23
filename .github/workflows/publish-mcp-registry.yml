@@ -1,0 +1,62 @@
+name: Publish Wheelmachine MCP Registry metadata
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_publish:
+        description: Publish the reviewed server.json to the official public Registry
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: publish-mcp-registry
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: inputs.confirm_publish && github.repository == 'Antelligen/wheelmachine-plugin' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check registry for duplicates
+        shell: bash
+        run: |
+          set -euo pipefail
+          name=$(jq -er .name server.json)
+          endpoint=$(jq -er '.remotes[0].url' server.json)
+          cursor=''
+          for page in {1..20}; do
+            args=(--get --data-urlencode 'search=wheelmachine' --data-urlencode 'limit=100')
+            if [[ -n "$cursor" ]]; then args+=(--data-urlencode "cursor=$cursor"); fi
+            response=$(curl --fail --silent --show-error --retry 2 --max-time 30 "${args[@]}" https://registry.modelcontextprotocol.io/v0.1/servers)
+            jq -e '.servers | type == "array"' <<< "$response" >/dev/null
+            duplicate=$(jq -r --arg name "$name" --arg endpoint "$endpoint" 'any(.servers[].server; ((.name|ascii_downcase)==($name|ascii_downcase)) or any(.remotes[]?; .url==$endpoint))' <<< "$response")
+            if [[ "$duplicate" != 'false' ]]; then
+              echo 'Potential existing registry entry; stop for manual review.' >&2
+              exit 1
+            fi
+            cursor=$(jq -r '.metadata.nextCursor // empty' <<< "$response")
+            if [[ -z "$cursor" ]]; then exit 0; fi
+          done
+          echo 'Registry pagination did not complete.' >&2
+          exit 1
+      - name: Install pinned official MCP publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/mcp-publisher.tar.gz"
+          curl --fail --silent --show-error --location --retry 2 --max-time 60 https://github.com/modelcontextprotocol/registry/releases/download/v1.8.41/mcp-publisher_linux_amd64.tar.gz --output "$archive"
+          printf '%s  %s\n' '19c312e8ca959461cdcd66dd64439a0cbfba0ba0ad546faf9ab2b69d66955821' "$archive" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP" mcp-publisher
+          printf '%s\n' "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Validate metadata
+        run: mcp-publisher validate
+      - name: Authenticate and publish
+        run: |
+          set -euo pipefail
+          mcp-publisher login github-oidc
+          mcp-publisher publish
