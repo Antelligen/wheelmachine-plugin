@@ -3,7 +3,25 @@
     "wheelmachine": {
       "type": "http",
       "url": "https://api.wheelmachine.ai/mcp",
-      "tool_timeout_sec": 600
+      "tool_timeout_sec": 600,
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.wheelmachine.ai/oauth/authorize",
+            "tokenUrl": "https://api.wheelmachine.ai/oauth/token",
+            "authorizationServerBase": "https://api.wheelmachine.ai",
+            "resource": "https://api.wheelmachine.ai/mcp",
+            "client": {
+              "mode": "cimd"
+            },
+            "baseScopes": [
+              "cloud:machines:read"
+            ],
+            "defaultScopes": []
+          }
+        }
+      }
     }
   }
 }
