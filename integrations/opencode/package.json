@@ -1,0 +1,21 @@
+{
+  "name": "@antelligen/wheelmachine-opencode-preview",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Wheelmachine remote MCP adapter for OpenCode V2.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": "./server.js"
+  },
+  "files": [
+    "server.js",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
