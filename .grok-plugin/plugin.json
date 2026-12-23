@@ -1,0 +1,13 @@
+{
+  "name": "wheelmachine",
+  "version": "0.7.0",
+  "description": "Cloud computers for your agent.",
+  "author": {
+    "name": "Antelligen",
+    "email": "team@antelligen.com"
+  },
+  "homepage": "https://docs.wheelmachine.ai/mcp.html",
+  "repository": "https://github.com/Antelligen/wheelmachine-plugin",
+  "license": "Apache-2.0",
+  "mcpServers": "./claude-mcp.json"
+}
