@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Antelligen/wheelmachine",
+  "title": "Wheelmachine",
+  "description": "Create and manage cloud machines, run code, and test repositories from your AI agent.",
+  "repository": {
+    "url": "https://github.com/Antelligen/wheelmachine-plugin",
+    "source": "github"
+  },
+  "version": "0.7.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.wheelmachine.ai/mcp"
+    }
+  ]
+}
